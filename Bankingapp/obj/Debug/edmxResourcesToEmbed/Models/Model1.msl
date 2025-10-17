@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="M_BankModelStoreContainer" CdmEntityContainer="M_BankEntities1">
+    <EntitySetMapping Name="CUSTOMERs">
+      <EntityTypeMapping TypeName="M_BankModel.CUSTOMER">
+        <MappingFragment StoreEntitySet="CUSTOMER">
+          <ScalarProperty Name="CustNum" ColumnName="CustNum" />
+          <ScalarProperty Name="CUSTOMER_ID" ColumnName="CUSTOMER_ID" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="PAN_NUMBER" ColumnName="PAN_NUMBER" />
+          <ScalarProperty Name="CUST_PHONE_NUMBER" ColumnName="CUST_PHONE_NUMBER" />
+          <ScalarProperty Name="CUST_ADDRESS" ColumnName="CUST_ADDRESS" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DEPARTMENTs">
+      <EntityTypeMapping TypeName="M_BankModel.DEPARTMENT">
+        <MappingFragment StoreEntitySet="DEPARTMENT">
+          <ScalarProperty Name="DeptNum" ColumnName="DeptNum" />
+          <ScalarProperty Name="DEPARTMENT_ID" ColumnName="DEPARTMENT_ID" />
+          <ScalarProperty Name="DEPARTMENT_NAME" ColumnName="DEPARTMENT_NAME" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EMPLOYEEs">
+      <EntityTypeMapping TypeName="M_BankModel.EMPLOYEE">
+        <MappingFragment StoreEntitySet="EMPLOYEE">
+          <ScalarProperty Name="EmpNum" ColumnName="EmpNum" />
+          <ScalarProperty Name="EMPLOYEE_ID" ColumnName="EMPLOYEE_ID" />
+          <ScalarProperty Name="EMPLOYEE_NAME" ColumnName="EMPLOYEE_NAME" />
+          <ScalarProperty Name="DEPARTMENT_ID" ColumnName="DEPARTMENT_ID" />
+          <ScalarProperty Name="DESIGNATION" ColumnName="DESIGNATION" />
+          <ScalarProperty Name="SALARY" ColumnName="SALARY" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FD_ACCOUNT">
+      <EntityTypeMapping TypeName="M_BankModel.FD_ACCOUNT">
+        <MappingFragment StoreEntitySet="FD_ACCOUNT">
+          <ScalarProperty Name="FDNum" ColumnName="FDNum" />
+          <ScalarProperty Name="FD_ACCOUNT_ID" ColumnName="FD_ACCOUNT_ID" />
+          <ScalarProperty Name="CUSTOMER_ID" ColumnName="CUSTOMER_ID" />
+          <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+          <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+          <ScalarProperty Name="FD_ROI" ColumnName="FD_ROI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOAN_ACCOUNT">
+      <EntityTypeMapping TypeName="M_BankModel.LOAN_ACCOUNT">
+        <MappingFragment StoreEntitySet="LOAN_ACCOUNT">
+          <ScalarProperty Name="LoanNum" ColumnName="LoanNum" />
+          <ScalarProperty Name="LOAN_ACCOUNT_ID" ColumnName="LOAN_ACCOUNT_ID" />
+          <ScalarProperty Name="CUSTOMER_ID" ColumnName="CUSTOMER_ID" />
+          <ScalarProperty Name="LOAN_AMOUNT" ColumnName="LOAN_AMOUNT" />
+          <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+          <ScalarProperty Name="TENURE" ColumnName="TENURE" />
+          <ScalarProperty Name="EMI" ColumnName="EMI" />
+          <ScalarProperty Name="LOAN_ROI" ColumnName="LOAN_ROI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOAN_TRANSACTION">
+      <EntityTypeMapping TypeName="M_BankModel.LOAN_TRANSACTION">
+        <MappingFragment StoreEntitySet="LOAN_TRANSACTION">
+          <ScalarProperty Name="TRANSACTION_ID" ColumnName="TRANSACTION_ID" />
+          <ScalarProperty Name="ACCOUNT_ID" ColumnName="ACCOUNT_ID" />
+          <ScalarProperty Name="INSTALLMENT_DATE" ColumnName="INSTALLMENT_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="OUTSTANDING_AMOUNT" ColumnName="OUTSTANDING_AMOUNT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SAVINGS_ACCOUNT">
+      <EntityTypeMapping TypeName="M_BankModel.SAVINGS_ACCOUNT">
+        <MappingFragment StoreEntitySet="SAVINGS_ACCOUNT">
+          <ScalarProperty Name="SBNum" ColumnName="SBNum" />
+          <ScalarProperty Name="ACCOUNT_ID" ColumnName="ACCOUNT_ID" />
+          <ScalarProperty Name="CUSTOMER_ID" ColumnName="CUSTOMER_ID" />
+          <ScalarProperty Name="BALANCE" ColumnName="BALANCE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SAVINGS_TRANSACTION">
+      <EntityTypeMapping TypeName="M_BankModel.SAVINGS_TRANSACTION">
+        <MappingFragment StoreEntitySet="SAVINGS_TRANSACTION">
+          <ScalarProperty Name="TRANSACTION_ID" ColumnName="TRANSACTION_ID" />
+          <ScalarProperty Name="ACCOUNT_ID" ColumnName="ACCOUNT_ID" />
+          <ScalarProperty Name="TRANSACTION_DATE" ColumnName="TRANSACTION_DATE" />
+          <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Userregisters">
+      <EntityTypeMapping TypeName="M_BankModel.Userregister">
+        <MappingFragment StoreEntitySet="Userregister">
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="EmailID" ColumnName="EmailID" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="RefID" ColumnName="RefID" />
+          <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="M_BankModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CUSTOMER">
+    <Key>
+      <PropertyRef Name="CUSTOMER_ID" />
+    </Key>
+    <Property Name="CustNum" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CUSTOMER_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="CUSTOMER_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DOB" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="PAN_NUMBER" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CUST_PHONE_NUMBER" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CUST_ADDRESS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="EMAIL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="FD_ACCOUNT" Relationship="Self.FK__FD_ACCOUN__CUSTO__70DDC3D8" FromRole="CUSTOMER" ToRole="FD_ACCOUNT" />
+    <NavigationProperty Name="LOAN_ACCOUNT" Relationship="Self.FK__LOAN_ACCO__CUSTO__7A672E12" FromRole="CUSTOMER" ToRole="LOAN_ACCOUNT" />
+    <NavigationProperty Name="SAVINGS_ACCOUNT" Relationship="Self.FK__SAVINGS_A__CUSTO__693CA210" FromRole="CUSTOMER" ToRole="SAVINGS_ACCOUNT" />
+  </EntityType>
+  <EntityType Name="DEPARTMENT">
+    <Key>
+      <PropertyRef Name="DEPARTMENT_ID" />
+    </Key>
+    <Property Name="DeptNum" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DEPARTMENT_ID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="DEPARTMENT_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="EMPLOYEEs" Relationship="Self.FK__EMPLOYEE__DEPART__5CD6CB2B" FromRole="DEPARTMENT" ToRole="EMPLOYEE" />
+  </EntityType>
+  <EntityType Name="EMPLOYEE">
+    <Key>
+      <PropertyRef Name="EMPLOYEE_ID" />
+    </Key>
+    <Property Name="EmpNum" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EMPLOYEE_ID" Type="String" MaxLength="5" FixedLength="false" Unicode="false" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="EMPLOYEE_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DEPARTMENT_ID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DESIGNATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="SALARY" Type="Decimal" Precision="10" Scale="2" />
+    <NavigationProperty Name="DEPARTMENT" Relationship="Self.FK__EMPLOYEE__DEPART__5CD6CB2B" FromRole="EMPLOYEE" ToRole="DEPARTMENT" />
+  </EntityType>
+  <EntityType Name="FD_ACCOUNT">
+    <Key>
+      <PropertyRef Name="FD_ACCOUNT_ID" />
+    </Key>
+    <Property Name="FDNum" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FD_ACCOUNT_ID" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="CUSTOMER_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="START_DATE" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="END_DATE" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="FD_ROI" Type="Decimal" Precision="5" Scale="2" />
+    <NavigationProperty Name="CUSTOMER" Relationship="Self.FK__FD_ACCOUN__CUSTO__70DDC3D8" FromRole="FD_ACCOUNT" ToRole="CUSTOMER" />
+  </EntityType>
+  <EntityType Name="LOAN_ACCOUNT">
+    <Key>
+      <PropertyRef Name="LOAN_ACCOUNT_ID" />
+    </Key>
+    <Property Name="LoanNum" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LOAN_ACCOUNT_ID" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="CUSTOMER_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="LOAN_AMOUNT" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="START_DATE" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="TENURE" Type="Int32" Nullable="false" />
+    <Property Name="EMI" Type="Decimal" Precision="8" Scale="2" Nullable="false" />
+    <Property Name="LOAN_ROI" Type="Decimal" Precision="5" Scale="2" />
+    <NavigationProperty Name="CUSTOMER" Relationship="Self.FK__LOAN_ACCO__CUSTO__7A672E12" FromRole="LOAN_ACCOUNT" ToRole="CUSTOMER" />
+    <NavigationProperty Name="LOAN_TRANSACTION" Relationship="Self.FK__LOAN_TRAN__ACCOU__0D7A0286" FromRole="LOAN_ACCOUNT" ToRole="LOAN_TRANSACTION" />
+  </EntityType>
+  <EntityType Name="LOAN_TRANSACTION">
+    <Key>
+      <PropertyRef Name="TRANSACTION_ID" />
+    </Key>
+    <Property Name="TRANSACTION_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ACCOUNT_ID" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="INSTALLMENT_DATE" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="AMOUNT_PAID" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="OUTSTANDING_AMOUNT" Type="Decimal" Precision="12" Scale="2" />
+    <NavigationProperty Name="LOAN_ACCOUNT" Relationship="Self.FK__LOAN_TRAN__ACCOU__0D7A0286" FromRole="LOAN_TRANSACTION" ToRole="LOAN_ACCOUNT" />
+  </EntityType>
+  <EntityType Name="SAVINGS_ACCOUNT">
+    <Key>
+      <PropertyRef Name="ACCOUNT_ID" />
+    </Key>
+    <Property Name="SBNum" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ACCOUNT_ID" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="CUSTOMER_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="BALANCE" Type="Decimal" Precision="12" Scale="2" />
+    <NavigationProperty Name="CUSTOMER" Relationship="Self.FK__SAVINGS_A__CUSTO__693CA210" FromRole="SAVINGS_ACCOUNT" ToRole="CUSTOMER" />
+    <NavigationProperty Name="SAVINGS_TRANSACTION" Relationship="Self.FK__SAVINGS_T__ACCOU__03F0984C" FromRole="SAVINGS_ACCOUNT" ToRole="SAVINGS_TRANSACTION" />
+  </EntityType>
+  <EntityType Name="SAVINGS_TRANSACTION">
+    <Key>
+      <PropertyRef Name="TRANSACTION_ID" />
+    </Key>
+    <Property Name="TRANSACTION_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ACCOUNT_ID" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="TRANSACTION_DATE" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="AMOUNT" Type="Decimal" Precision="12" Scale="2" />
+    <NavigationProperty Name="SAVINGS_ACCOUNT" Relationship="Self.FK__SAVINGS_T__ACCOU__03F0984C" FromRole="SAVINGS_TRANSACTION" ToRole="SAVINGS_ACCOUNT" />
+  </EntityType>
+  <EntityType Name="Userregister">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="EmailID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RefID" Type="Int32" />
+    <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK__FD_ACCOUN__CUSTO__70DDC3D8">
+    <End Role="CUSTOMER" Type="Self.CUSTOMER" Multiplicity="1" />
+    <End Role="FD_ACCOUNT" Type="Self.FD_ACCOUNT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CUSTOMER">
+        <PropertyRef Name="CUSTOMER_ID" />
+      </Principal>
+      <Dependent Role="FD_ACCOUNT">
+        <PropertyRef Name="CUSTOMER_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LOAN_ACCO__CUSTO__7A672E12">
+    <End Role="CUSTOMER" Type="Self.CUSTOMER" Multiplicity="1" />
+    <End Role="LOAN_ACCOUNT" Type="Self.LOAN_ACCOUNT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CUSTOMER">
+        <PropertyRef Name="CUSTOMER_ID" />
+      </Principal>
+      <Dependent Role="LOAN_ACCOUNT">
+        <PropertyRef Name="CUSTOMER_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SAVINGS_A__CUSTO__693CA210">
+    <End Role="CUSTOMER" Type="Self.CUSTOMER" Multiplicity="1" />
+    <End Role="SAVINGS_ACCOUNT" Type="Self.SAVINGS_ACCOUNT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CUSTOMER">
+        <PropertyRef Name="CUSTOMER_ID" />
+      </Principal>
+      <Dependent Role="SAVINGS_ACCOUNT">
+        <PropertyRef Name="CUSTOMER_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__EMPLOYEE__DEPART__5CD6CB2B">
+    <End Role="DEPARTMENT" Type="Self.DEPARTMENT" Multiplicity="1" />
+    <End Role="EMPLOYEE" Type="Self.EMPLOYEE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DEPARTMENT">
+        <PropertyRef Name="DEPARTMENT_ID" />
+      </Principal>
+      <Dependent Role="EMPLOYEE">
+        <PropertyRef Name="DEPARTMENT_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LOAN_TRAN__ACCOU__0D7A0286">
+    <End Role="LOAN_ACCOUNT" Type="Self.LOAN_ACCOUNT" Multiplicity="1" />
+    <End Role="LOAN_TRANSACTION" Type="Self.LOAN_TRANSACTION" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LOAN_ACCOUNT">
+        <PropertyRef Name="LOAN_ACCOUNT_ID" />
+      </Principal>
+      <Dependent Role="LOAN_TRANSACTION">
+        <PropertyRef Name="ACCOUNT_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SAVINGS_T__ACCOU__03F0984C">
+    <End Role="SAVINGS_ACCOUNT" Type="Self.SAVINGS_ACCOUNT" Multiplicity="1" />
+    <End Role="SAVINGS_TRANSACTION" Type="Self.SAVINGS_TRANSACTION" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SAVINGS_ACCOUNT">
+        <PropertyRef Name="ACCOUNT_ID" />
+      </Principal>
+      <Dependent Role="SAVINGS_TRANSACTION">
+        <PropertyRef Name="ACCOUNT_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="M_BankEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CUSTOMERs" EntityType="Self.CUSTOMER" />
+    <EntitySet Name="DEPARTMENTs" EntityType="Self.DEPARTMENT" />
+    <EntitySet Name="EMPLOYEEs" EntityType="Self.EMPLOYEE" />
+    <EntitySet Name="FD_ACCOUNT" EntityType="Self.FD_ACCOUNT" />
+    <EntitySet Name="LOAN_ACCOUNT" EntityType="Self.LOAN_ACCOUNT" />
+    <EntitySet Name="LOAN_TRANSACTION" EntityType="Self.LOAN_TRANSACTION" />
+    <EntitySet Name="SAVINGS_ACCOUNT" EntityType="Self.SAVINGS_ACCOUNT" />
+    <EntitySet Name="SAVINGS_TRANSACTION" EntityType="Self.SAVINGS_TRANSACTION" />
+    <EntitySet Name="Userregisters" EntityType="Self.Userregister" />
+    <AssociationSet Name="FK__FD_ACCOUN__CUSTO__70DDC3D8" Association="Self.FK__FD_ACCOUN__CUSTO__70DDC3D8">
+      <End Role="CUSTOMER" EntitySet="CUSTOMERs" />
+      <End Role="FD_ACCOUNT" EntitySet="FD_ACCOUNT" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LOAN_ACCO__CUSTO__7A672E12" Association="Self.FK__LOAN_ACCO__CUSTO__7A672E12">
+      <End Role="CUSTOMER" EntitySet="CUSTOMERs" />
+      <End Role="LOAN_ACCOUNT" EntitySet="LOAN_ACCOUNT" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SAVINGS_A__CUSTO__693CA210" Association="Self.FK__SAVINGS_A__CUSTO__693CA210">
+      <End Role="CUSTOMER" EntitySet="CUSTOMERs" />
+      <End Role="SAVINGS_ACCOUNT" EntitySet="SAVINGS_ACCOUNT" />
+    </AssociationSet>
+    <AssociationSet Name="FK__EMPLOYEE__DEPART__5CD6CB2B" Association="Self.FK__EMPLOYEE__DEPART__5CD6CB2B">
+      <End Role="DEPARTMENT" EntitySet="DEPARTMENTs" />
+      <End Role="EMPLOYEE" EntitySet="EMPLOYEEs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LOAN_TRAN__ACCOU__0D7A0286" Association="Self.FK__LOAN_TRAN__ACCOU__0D7A0286">
+      <End Role="LOAN_ACCOUNT" EntitySet="LOAN_ACCOUNT" />
+      <End Role="LOAN_TRANSACTION" EntitySet="LOAN_TRANSACTION" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SAVINGS_T__ACCOU__03F0984C" Association="Self.FK__SAVINGS_T__ACCOU__03F0984C">
+      <End Role="SAVINGS_ACCOUNT" EntitySet="SAVINGS_ACCOUNT" />
+      <End Role="SAVINGS_TRANSACTION" EntitySet="SAVINGS_TRANSACTION" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

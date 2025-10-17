@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="69413750de494223ae79b17c3821fac1" Name="Diagram1">
+        <EntityTypeShape EntityType="M_BankModel.CUSTOMER" Width="1.5" PointX="0.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.DEPARTMENT" Width="1.5" PointX="5.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.EMPLOYEE" Width="1.5" PointX="8" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.FD_ACCOUNT" Width="1.5" PointX="3" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.LOAN_ACCOUNT" Width="1.5" PointX="3" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.LOAN_TRANSACTION" Width="1.5" PointX="5.25" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.SAVINGS_ACCOUNT" Width="1.5" PointX="3" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.SAVINGS_TRANSACTION" Width="1.5" PointX="5.25" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="M_BankModel.Userregister" Width="1.5" PointX="7.75" PointY="4.75" IsExpanded="true" />
+        <AssociationConnector Association="M_BankModel.FK__FD_ACCOUN__CUSTO__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="M_BankModel.FK__LOAN_ACCO__CUSTO__7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="M_BankModel.FK__SAVINGS_A__CUSTO__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="M_BankModel.FK__EMPLOYEE__DEPART__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="M_BankModel.FK__LOAN_TRAN__ACCOU__0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="M_BankModel.FK__SAVINGS_T__ACCOU__03F0984C" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
